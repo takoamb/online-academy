@@ -28,9 +28,9 @@ function renderCourseCard(course) {
   </div>
   <dl class="facts">
     <div><dt>ფორმატი</dt><dd>ონლაინ</dd></div>
-    <div><dt>ხანგრძლივობა</dt><dd><span class="ph">დაზუსტდება</span></dd></div>
-    <div><dt>კურსის ღირებულება</dt><dd><span class="ph">დაზუსტდება</span></dd></div>
-    <div><dt>ლექტორი</dt><dd><span class="ph">დაზუსტდება</span></dd></div>
+    <div><dt>ხანგრძლივობა</dt><dd>[ხანგრძლივობა]</dd></div>
+    <div><dt>კურსის ღირებულება</dt><dd>[ფასი] ₾</dd></div>
+    <div><dt>ლექტორი</dt><dd>[ლექტორის სახელი]</dd></div>
   </dl>
   <div style="display:flex;flex-direction:column;gap:12px">
     <button type="button" class="acc" aria-expanded="false" aria-controls="${course.id}-syllabus">

@@ -14,7 +14,7 @@ export function renderHeader() {
     <div style="display:flex;align-items:center;gap:8px">
       <a class="btn btn-primary hdr-cta" href="#apply">დატოვე განაცხადი</a>
       <button class="burger" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="მენიუს გახსნა" style="width:48px;height:48px;align-items:center;justify-content:center;border:1px solid #CBD5E1;border-radius:10px;background:#FFFFFF;color:#0F172A;cursor:pointer">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-open-icon" d="M4 7h16M4 12h16M4 17h16"></path><path class="menu-close-icon" d="M6 6l12 12M18 6L6 18"></path></svg>
       </button>
     </div>
   </div>
@@ -31,45 +31,86 @@ export function renderHeader() {
 }
 
 export function renderFooter() {
-  return `<footer class="footer-pad" style="background:#0F172A;color:#E2E8F0;padding-top:64px;padding-bottom:40px">
-  <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
-    <div class="g12" style="row-gap:32px">
-      <div class="s5" style="display:flex;flex-direction:column;gap:12px">
-        <span style="display:inline-flex;align-items:center;gap:10px">
+  return `<footer class="site-footer">
+  <div class="wrap">
+    <div class="g12 footer-columns">
+      <div class="s5 footer-brand">
+        <span class="footer-logo">
           <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1E293B"></rect><rect x="7" y="9" width="8" height="8" rx="2" fill="#60A5FA"></rect><rect x="17" y="15" width="8" height="8" rx="2" fill="#5EEAD4"></rect><path d="M15 13h4v2" stroke="#FFFFFF" stroke-width="1.5" fill="none"></path></svg>
-          <span style="font-size:18px;font-weight:700;color:#FFFFFF">Online Academy</span>
+          <span>Online Academy</span>
         </span>
-        <p style="font-size:15px;color:#CBD5E1;max-width:360px">ონლაინ IT აკადემია — IT ბიზნეს ანალიზი და Manual QA.</p>
+        <p>ონლაინ IT აკადემია — IT ბიზნეს ანალიზი და Manual QA.</p>
       </div>
-      <div class="s4" style="display:flex;flex-direction:column;gap:4px">
-        <p style="font-size:14px;font-weight:600;color:#94A3B8;margin-bottom:4px">კონტაქტი</p>
-        <a href="#apply" style="color:white">დატოვე განაცხადი</a>
+      <div class="s3">
+        <p class="footer-heading">კონტაქტი</p>
+        <ul class="footer-list">
+          <li>[ელფოსტა]</li>
+          <li>[ტელეფონი]</li>
+        </ul>
+      </div>
+      <div class="s4">
+        <p class="footer-heading">სოციალური ქსელები</p>
+        <ul class="footer-list">
+          <li>[Facebook ბმული]</li>
+          <li>[LinkedIn ბმული]</li>
+          <li>[Instagram ბმული]</li>
+        </ul>
       </div>
     </div>
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-top:24px;border-top:1px solid #1E293B;font-size:14px">
-      <span style="color:#94A3B8">© <span id="year"></span> Online Academy</span>
-      <div style="display:flex;flex-wrap:wrap;gap:0 24px">
-        <button type="button" class="linkbtn" data-policy="privacy" style="color:#E2E8F0;font-size:14px">კონფიდენციალურობა</button>
-        <button type="button" class="linkbtn" data-policy="terms" style="color:#E2E8F0;font-size:14px">სწავლისა და გადახდის პირობები</button>
+    <div class="g12 footer-bottom">
+      <span class="s5 footer-copyright">© <span id="year"></span> Online Academy</span>
+      <div class="s7 footer-policies">
+        <button type="button" class="linkbtn" data-policy="privacy">კონფიდენციალურობა</button>
+        <button type="button" class="linkbtn" data-policy="terms">სწავლისა და გადახდის პირობები</button>
       </div>
     </div>
   </div>
 </footer>
-<div class="dock" style="position:sticky;bottom:0;z-index:16;height:0">
-  <a href="#top" class="totop" hidden aria-label="მაღლა დაბრუნება" title="მაღლა დაბრუნება">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
-  </a>
-</div>
-<div class="sticky-cta" hidden style="position:sticky;bottom:0;z-index:15;padding:12px 20px 16px;background:#FFFFFF;border-top:1px solid #E2E8F0;box-shadow:0 -8px 20px rgba(15,23,42,0.06)">
+<a href="#top" class="totop" hidden aria-label="მაღლა დაბრუნება" title="მაღლა დაბრუნება">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+</a>
+<div class="sticky-cta" hidden style="z-index:15;padding:12px 20px 16px;background:#FFFFFF;border-top:1px solid #E2E8F0;box-shadow:0 -8px 20px rgba(15,23,42,0.06)">
   <a class="btn btn-primary" href="#apply" style="width:100%">დატოვე განაცხადი</a>
 </div>`;
 }
 
 export function renderPolicyDialog() {
   return `<dialog id="policy" aria-labelledby="policy-title">
-  <h2 id="policy-title"></h2>
-  <div class="policy-body" id="privacy-text"><p>განაცხადის ფორმა ინახავს შენს სახელს, ტელეფონის ნომერსა და სასურველ კურსს, რათა აკადემიამ კურსის შესახებ დაგიკავშირდეს.</p><p>ეს პოლიტიკის სამუშაო ვერსიაა. შენახვის ვადა და საკონტაქტო ინფორმაცია გამოქვეყნებამდე დაზუსტდება.</p></div>
-  <div class="policy-body" id="terms-text"><p>განაცხადის მიღების შემდეგ აკადემია დაგიკავშირდება ჩარიცხვისა და გადახდის დეტალების შესათანხმებლად.</p><p>სწავლის, გადახდისა და გაუქმების საბოლოო პირობები გამოქვეყნებამდე დაზუსტდება.</p></div>
-  <button class="btn btn-secondary" type="button" id="close-policy">დახურვა</button>
+  <header class="policy-header">
+    <div>
+      <p class="draft">სამუშაო ვერსია — საბოლოო იურიდიული ტექსტი არ არის</p>
+      <h2 id="policy-title"></h2>
+    </div>
+    <button id="dismiss-policy" type="button" aria-label="დახურვა" autofocus>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </header>
+  <div class="policy-body" id="privacy-text">
+    <p>ბოლო განახლება: <span class="ph">[თარიღი]</span></p>
+    <h3>რა მონაცემებს ვაგროვებთ</h3>
+    <p>განაცხადის ფორმით ვიღებთ შენს სახელს, ტელეფონის ნომერს და სასურველ კურსს. <span class="ph">[დასადასტურებელია]</span></p>
+    <h3>რისთვის ვიყენებთ მონაცემებს</h3>
+    <p><span class="ph">[ტექსტი: მონაცემების გამოყენების მიზანი]</span></p>
+    <h3>შენახვის ვადა</h3>
+    <p><span class="ph">[ვადა და შენახვის წესი]</span></p>
+    <h3>შენი უფლებები</h3>
+    <p><span class="ph">[ტექსტი: მონაცემების ნახვა, შესწორება, წაშლა]</span></p>
+    <h3>კონტაქტი</h3>
+    <p><span class="ph">[ელფოსტა]</span> · <span class="ph">[ტელეფონი]</span></p>
+  </div>
+  <div class="policy-body" id="terms-text">
+    <p>ბოლო განახლება: <span class="ph">[თარიღი]</span></p>
+    <h3>ჩარიცხვა</h3>
+    <p>განაცხადის მიღების შემდეგ დაგიკავშირდებით ჩარიცხვის დეტალების შესათანხმებლად. <span class="ph">[დასადასტურებელია]</span></p>
+    <h3>გადახდა</h3>
+    <p><span class="ph">[გადახდის პირობები]</span></p>
+    <h3>გაუქმება და თანხის დაბრუნება</h3>
+    <p><span class="ph">[პირობები]</span></p>
+    <h3>სწავლის პირობები</h3>
+    <p><span class="ph">[დასწრება, დავალებები, სერტიფიკატის პირობები]</span></p>
+  </div>
+  <div class="policy-actions">
+    <button class="btn btn-secondary" type="button" id="close-policy">დახურვა</button>
+  </div>
 </dialog>`;
 }

@@ -37,7 +37,9 @@ for (const button of document.querySelectorAll('[data-policy]')) {
     policy.showModal();
   });
 }
-one('#close-policy').addEventListener('click', () => policy.close());
+for (const selector of ['#close-policy', '#dismiss-policy']) {
+  one(selector).addEventListener('click', () => policy.close());
+}
 policy.addEventListener('click', (event) => {
   if (event.target !== policy) return;
   const box = policy.getBoundingClientRect();
@@ -46,9 +48,12 @@ policy.addEventListener('click', (event) => {
 
 function updateSticky() {
   const pastHero = one('#top').getBoundingClientRect().bottom < 0;
-  const atForm = one('#apply').getBoundingClientRect().top < innerHeight;
-  one('.sticky-cta').hidden = !pastHero || atForm;
+  const formBounds = one('#apply').getBoundingClientRect();
+  const atForm = formBounds.top < innerHeight && formBounds.bottom > 0;
+  const showApply = pastHero && !atForm;
+  one('.sticky-cta').hidden = !showApply;
   one('.totop').hidden = !pastHero;
+  one('.totop').classList.toggle('lifted', showApply);
 }
 const observer = new IntersectionObserver(updateSticky);
 observer.observe(one('#top'));
@@ -58,63 +63,118 @@ updateSticky();
 const form = one('#inquiry');
 const receipt = one('#receipt');
 const error = one('#form-error');
-const submit = form.querySelector('[type="submit"]');
+const summary = one('#validation-summary');
+const submit = one('#submit-inquiry');
+const retry = one('#retry-inquiry');
+const nameField = form.elements.name;
+const phoneField = form.elements.phone;
+const courseOptions = one('#course-options');
+const radios = [...form.elements.course];
+let submitted = false;
 let requestId;
 let previousPayload;
+
 function showForm() {
   receipt.hidden = true;
   form.hidden = false;
   error.hidden = true;
 }
+
+function showFieldError(id, controls, message) {
+  const hint = one('#' + id);
+  hint.hidden = !message;
+  hint.lastElementChild.textContent = message;
+  for (const control of controls) {
+    control.setAttribute('aria-invalid', String(Boolean(message)));
+    const descriptions = new Set((control.getAttribute('aria-describedby') || '').split(' ').filter(Boolean));
+    if (message) descriptions.add(id);
+    else descriptions.delete(id);
+    if (descriptions.size) control.setAttribute('aria-describedby', [...descriptions].join(' '));
+    else control.removeAttribute('aria-describedby');
+  }
+}
+
+function validate(data) {
+  const name = data.name.length < 2 ? 'შეიყვანე სახელი.' : '';
+  let phone = '';
+  if (!data.phone) phone = 'შეიყვანე ტელეფონის ნომერი.';
+  else if (!/^\+[1-9]\d{6,14}$/.test(data.phone)) phone = 'ნომერი არასწორი ფორმატისაა. მაგ.: +995 5XX XX XX XX';
+  const course = data.course ? '' : 'აირჩიე სასურველი კურსი.';
+  showFieldError('name-error', [nameField], name);
+  showFieldError('phone-error', [phoneField], phone);
+  showFieldError('course-error', radios, course);
+  courseOptions.classList.toggle('invalid', Boolean(course));
+  const count = [name, phone, course].filter(Boolean).length;
+  summary.hidden = count === 0;
+  summary.lastElementChild.textContent = count ? 'გთხოვ, შეასწორე მონიშნული ველები (' + count + ').' : '';
+  return (name && nameField) || (phone && phoneField) || (course && radios[0]);
+}
+
+function formData() {
+  return {
+    name: nameField.value.trim(),
+    phone: phoneField.value.replace(/[\s().-]/g, ''),
+    course: form.elements.course.value
+  };
+}
+
+function updateValidation() {
+  if (submitted) validate(formData());
+}
+
+function setBusy(busy) {
+  for (const control of [nameField, phoneField, courseOptions, submit, retry]) control.disabled = busy;
+  form.setAttribute('aria-busy', String(busy));
+  submit.querySelector('.spin').hidden = !busy;
+  one('#submit-label').textContent = busy ? 'იგზავნება…' : 'გაგზავნე განაცხადი';
+}
+
 one('#new-inquiry').addEventListener('click', () => {
   showForm();
-  form.elements.name.focus();
+  nameField.focus();
 });
 for (const link of document.querySelectorAll('[data-course]')) {
   link.addEventListener('click', () => {
     if (submit.disabled) return;
     showForm();
     form.elements.course.value = link.dataset.course;
+    updateValidation();
   });
 }
-for (const field of [form.elements.name, form.elements.phone]) {
-  field.addEventListener('input', () => field.setCustomValidity(''));
-}
+form.addEventListener('input', updateValidation);
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (submit.disabled) return;
-  const data = Object.fromEntries(new FormData(form));
-  data.name = data.name.trim();
-  data.phone = data.phone.replace(/[\s()-]/g, '');
-  form.elements.name.setCustomValidity(data.name ? '' : 'შეიყვანე სახელი.');
-  form.elements.phone.setCustomValidity(/^\+[1-9]\d{6,14}$/.test(data.phone) ? '' : 'შეიყვანე სრული ნომერი ქვეყნის კოდით (+).');
-  if (!form.reportValidity()) return;
+  const data = formData();
+  submitted = true;
+  const firstInvalid = validate(data);
+  if (firstInvalid) {
+    error.hidden = true;
+    firstInvalid.focus();
+    return;
+  }
   const courseLabel = form.querySelector('[name="course"]:checked + span').textContent;
   const payload = JSON.stringify(data);
   if (payload !== previousPayload) requestId = crypto.randomUUID();
   previousPayload = payload;
   error.hidden = true;
-  submit.disabled = true;
-  form.setAttribute('aria-busy', 'true');
-  submit.textContent = 'იგზავნება…';
+  setBusy(true);
   try {
-    const response = await fetch('/api/inquiries', {
+    const response = await fetch(form.action, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...data, id: requestId }), signal: AbortSignal.timeout(15000)
     });
     if (!response.ok || !(await response.json()).saved) throw new Error('Delivery failed');
     one('#receipt-course').textContent = courseLabel;
     form.reset();
+    submitted = false;
     previousPayload = undefined;
     form.hidden = true;
     receipt.hidden = false;
     receipt.focus();
   } catch {
-    error.textContent = 'განაცხადის გაგზავნა ვერ დადასტურდა. გთხოვ, სცადე ხელახლა.';
     error.hidden = false;
   } finally {
-    submit.disabled = false;
-    form.removeAttribute('aria-busy');
-    submit.textContent = 'განაცხადის გაგზავნა';
+    setBusy(false);
   }
 });

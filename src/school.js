@@ -1,6 +1,10 @@
 export function renderHero() {
   return `<section id="top" class="anchor hero" style="position:relative;overflow:hidden;min-height:600px;display:flex;align-items:center;padding-top:96px;padding-bottom:96px;background:#E2E8F0">
   <div aria-hidden="true" class="hero-ph" style="position:absolute;top:0;left:0;width:100%;height:100%;background-color:#DCE3EC">
+    <div class="hero-ph-label" style="position:absolute;right:40px;bottom:32px;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:10px;background:#FFFFFF;border:1px dashed #94A3B8;color:#475569;font-size:14px;font-weight:600;line-height:1.4">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+      [ფონის ფოტო — ჩასვი სურათი]
+    </div>
   </div>
   <div aria-hidden="true" class="hero-scrim" style="position:absolute;top:0;left:0;width:100%;height:100%"></div>
   <div class="wrap g12" style="position:relative;align-items:center;row-gap:40px">
@@ -30,22 +34,26 @@ export function renderLecturers() {
       <article class="s6" style="display:flex;flex-wrap:wrap;gap:24px;padding:32px;border:1px solid #E2E8F0;border-radius:16px;background:#F8FAFC">
         <div role="img" aria-label="ლექტორის ფოტოს ადგილი" style="width:112px;height:112px;flex:none;border-radius:16px;background:#E2E8F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#64748B">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
-          <span style="font-size:12px;font-weight:600;color:#475569"></span>
+          <span style="font-size:12px;font-weight:600;color:#475569">ფოტო</span>
         </div>
         <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:8px">
           <span style="align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:#EFF6FF;color:#1D4ED8">IT Business Analyst</span>
-          <h3 style="font-size:22px;line-height:1.4;font-weight:700"><span class="ph">ლექტორი მალე გამოცხადდება</span></h3>
+          <h3 style="font-size:22px;line-height:1.4;font-weight:700"><span class="ph">[ლექტორის სახელი]</span></h3>
+          <p style="font-size:16px;color:#475569">[ლექტორის გამოცდილება]</p>
+          <p class="lecturer-bio">[მოკლე ბიოგრაფია: 2–3 წინადადება ლექტორის პრაქტიკულ გამოცდილებასა და სწავლების მიდგომაზე]</p>
           <p style="font-size:15px;color:#475569">კურსი: <strong style="color:#0F172A;font-weight:600">IT ბიზნეს ანალიზი</strong></p>
         </div>
       </article>
       <article class="s6" style="display:flex;flex-wrap:wrap;gap:24px;padding:32px;border:1px solid #E2E8F0;border-radius:16px;background:#F8FAFC">
         <div role="img" aria-label="ლექტორის ფოტოს ადგილი" style="width:112px;height:112px;flex:none;border-radius:16px;background:#E2E8F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#64748B">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
-          <span style="font-size:12px;font-weight:600;color:#475569"></span>
+          <span style="font-size:12px;font-weight:600;color:#475569">ფოტო</span>
         </div>
         <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:8px">
           <span style="align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:#F0FDFA;color:#0F766E">QA Lecturer</span>
-          <h3 style="font-size:22px;line-height:1.4;font-weight:700"><span class="ph">ლექტორი მალე გამოცხადდება</span></h3>
+          <h3 style="font-size:22px;line-height:1.4;font-weight:700"><span class="ph">[ლექტორის სახელი]</span></h3>
+          <p style="font-size:16px;color:#475569">[ლექტორის გამოცდილება]</p>
+          <p class="lecturer-bio">[მოკლე ბიოგრაფია: 2–3 წინადადება ლექტორის პრაქტიკულ გამოცდილებასა და სწავლების მიდგომაზე]</p>
           <p style="font-size:15px;color:#475569">კურსი: <strong style="color:#0F172A;font-weight:600">Manual QA</strong></p>
         </div>
       </article>
