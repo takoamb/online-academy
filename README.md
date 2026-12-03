@@ -41,6 +41,8 @@ cd ~/Projects/online-academy
 aspire run
 ```
 
+**From Rider:** Open the project folder, select **Online Academy** in the top toolbar’s run configuration dropdown, then click the **Debug** (bug) icon. This launches the same Aspire setup. Stop it with the red square in Rider.
+
 On the first run, Aspire restores its SDK and the AppHost’s npm dependencies. Open the dashboard link printed in Terminal, select the **web** resource, and click its **http** endpoint to open Online Academy. Keep Terminal open and press **Ctrl+C** to stop the dashboard and website.
 
 If Aspire is already running in the background, run `aspire ps --format Json` and open the `dashboardUrl` for `online-academy/aspire-apphost/apphost.mts`. To stop that session from the project folder, run `aspire stop --apphost aspire-apphost/apphost.mts`.
