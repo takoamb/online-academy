@@ -1,8 +1,11 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { renderPage } from '../src/page.js';
 
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
-const assets = {};
+const assets = {
+  '/index.html': [types['.html'], Buffer.from(renderPage()).toString('base64')]
+};
 for (const file of await readdir('public', { recursive: true, withFileTypes: true })) {
   if (!file.isFile()) continue;
   const name = path.join(file.parentPath, file.name);

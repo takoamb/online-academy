@@ -1,25 +1,58 @@
 # Online Academy
 
-A Georgian-language course and callback website for IT Business Analysis and Manual QA.
+Online Academy is a Georgian-language website for IT Business Analysis and Manual QA courses. Students can compare the programs and request a callback. JavaScript components generate the homepage during the build. Local inquiries use SQLite, and hosted inquiries use Cloudflare D1.
 
-## Open locally
+## Run locally
 
-Install Node.js 22.13 or newer. From this folder run:
+Install Node.js 22.13 or newer. From the project folder, start the development server:
 
-    npm run dev
+```bash
+npm run dev
+```
 
-Open http://127.0.0.1:4173. Stop the server with Ctrl+C and restart it after edits. The project has no npm dependencies. Local submissions go to the ignored file `.local/inquiries.sqlite`. For a disposable preview, start with `ACADEMY_DB=:memory: npm run dev`.
+Open [the local homepage](http://127.0.0.1:4173/). The command builds the site, opens the local database, and starts the server. After editing the site, press Ctrl+C and run the command again to see your changes.
+
+The homepage includes:
+
+- [Courses](http://127.0.0.1:4173/#courses) — compare IT Business Analysis and Manual QA and expand each syllabus.
+- [Lecturers](http://127.0.0.1:4173/#lecturers) and [learning format](http://127.0.0.1:4173/#process) — see who teaches and how the courses work.
+- [Frequently asked questions](http://127.0.0.1:4173/#faq) — read answers about studying and enrollment.
+- [Callback form](http://127.0.0.1:4173/#apply) — leave a name, international phone number, and course preference. Choosing a course above the form selects it here.
+
+## Callback requests
+
+The form sends a request to `POST /api/inquiries` and displays confirmation after the database saves it. Retrying the same submission creates a single record.
+
+The local server stores inquiries in `.local/inquiries.sqlite`, which Git ignores. To inspect local submissions with the SQLite command-line tool, run:
+
+```bash
+sqlite3 -header -column .local/inquiries.sqlite 'SELECT created_at, course, name, phone FROM inquiries ORDER BY created_at DESC;'
+```
+
+For a test session that discards submissions when the server stops, start it with:
+
+```bash
+ACADEMY_DB=:memory: npm run dev
+```
+
+## Verify
+
+```bash
+npm run build
+npm test
+```
+
+The build produces the deployable Worker at `dist/server/index.js`. The tests use an in-memory database to check valid submissions, invalid inputs, retries, and storage failures.
 
 ## Edit the site
 
-- Change course information, lecturers, FAQ answers, and policy copy in `public/index.html`.
-- Change typography, colors, and mobile rules in `public/styles.css`. Interactive behavior is in `public/app.js`.
-- The original nine-view prototype is in `design/academy-reference.html`. That reference is excluded from the deployed website.
+- [Course and FAQ content](src/content.js) contains the titles, learning outcomes, syllabi, questions, and answers. Course cards and form choices share the same course list.
+- [The homepage](src/page.js) assembles the sections. Edit introductions and lecturer profiles in [school.js](src/school.js), the form in [application.js](src/application.js), and navigation and policy copy in [layout.js](src/layout.js).
+- [Styles](public/styles.css) define typography, colors, and mobile layouts. [Browser interactions](public/app.js) handle navigation, course selection, and form submission.
+- [Design reference](design/academy-reference.html) is the original nine-view prototype. Open it locally to compare an edit with the design.
 
-## Submissions and release
+## Deploy to Sites
 
-The form posts to `/api/inquiries`. Confirmation appears after the server saves the name, international phone number, course, and timestamp. Repeat delivery of the same request is safe. The hosted database is attached as `DB`. The site owner can inspect the `inquiries` table through the Sites database tools. There is no public read route. In local development, inspect records with `sqlite3 -header -column .local/inquiries.sqlite 'SELECT * FROM inquiries;'`.
+Push the verified commit to the [private GitHub repository](https://github.com/takoamb/online-academy) on `main`. To release it, publish that same commit through Sites with the built Worker and the [database migration](drizzle/0000_inquiries.sql). Sites connects the Worker to its D1 database through the `DB` binding in the [hosting configuration](.openai/hosting.json). The site owner can review hosted callbacks in the `inquiries` table using the Sites database tools.
 
-Run `npm test` and `npm run build`. The build produces the Sites Worker at `dist/server/index.js`. Commit source changes to GitHub, then publish the same commit through Sites with the schema migration in `drizzle/`. A GitHub push alone does not publish the site.
-
-Before public launch, confirm the academy name, instructors, photography, course fees and duration, FAQ answers and final policy text. Use the private preview for review.
+Use the private preview to review changes. Before public launch, confirm the school branding, lecturer details and photos, course fees and durations, FAQ answers, and final policy text.

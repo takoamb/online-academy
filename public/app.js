@@ -89,6 +89,7 @@ form.addEventListener('submit', async (event) => {
   form.elements.name.setCustomValidity(data.name ? '' : 'შეიყვანე სახელი.');
   form.elements.phone.setCustomValidity(/^\+[1-9]\d{6,14}$/.test(data.phone) ? '' : 'შეიყვანე სრული ნომერი ქვეყნის კოდით (+).');
   if (!form.reportValidity()) return;
+  const courseLabel = form.querySelector('[name="course"]:checked + span').textContent;
   const payload = JSON.stringify(data);
   if (payload !== previousPayload) requestId = crypto.randomUUID();
   previousPayload = payload;
@@ -102,7 +103,7 @@ form.addEventListener('submit', async (event) => {
       body: JSON.stringify({ ...data, id: requestId }), signal: AbortSignal.timeout(15000)
     });
     if (!response.ok || !(await response.json()).saved) throw new Error('Delivery failed');
-    one('#receipt-course').textContent = { ba: 'IT ბიზნეს ანალიზი', qa: 'Manual QA', help: 'არჩევაში დახმარება მჭირდება' }[data.course];
+    one('#receipt-course').textContent = courseLabel;
     form.reset();
     previousPayload = undefined;
     form.hidden = true;
