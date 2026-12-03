@@ -1,0 +1,7 @@
+{
+  "name": "online-it-academy",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "dev": "node scripts/dev.js", "build": "node scripts/build.js", "test": "node --test" }
+}
