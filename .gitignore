@@ -4,3 +4,6 @@ dist/
 .env
 .env.*
 node_modules/
+
+# Aspire generates local runtime state and SDK modules on restore.
+/.aspire/

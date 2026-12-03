@@ -6,7 +6,7 @@ Online Academy is a Georgian-language website for IT Business Analysis and Manua
 
 ### First-time setup
 
-Open Terminal on your Mac. You’ll need Git and Node.js 22.13 or newer with npm. Check the installed versions:
+Open Terminal on your Mac. You’ll need Git, Node.js 22.13 or newer with npm, and the Aspire CLI. Check the installed versions:
 
 ```bash
 git --version
@@ -15,6 +15,15 @@ npm --version
 ```
 
 If Node.js is missing or too old, install the current LTS release from the [Node.js download page](https://nodejs.org/en/download), reopen Terminal, and check the version again.
+
+Install Aspire on macOS with Homebrew, then confirm the installed version. This project uses Aspire SDK 17.0.0.
+
+```bash
+brew install --cask microsoft/aspire/aspire
+aspire --version
+```
+
+Other installation options are in the [Aspire CLI installation guide](https://aspire.dev/get-started/install-cli/).
 
 If you already have `~/Projects/online-academy`, skip to **Start the application**. On a new Mac, use a GitHub account with access to the private repository and clone it once:
 
@@ -29,18 +38,16 @@ Run these commands in Terminal each time you want to start the site:
 
 ```bash
 cd ~/Projects/online-academy
-npm run dev
+aspire run
 ```
 
-Wait for this line:
+On the first run, Aspire restores its SDK and the AppHost’s npm dependencies. Open the dashboard link printed in Terminal, select the **web** resource, and click its **http** endpoint to open Online Academy. Select **Console logs** to see the web server’s output. Keep Terminal open and press **Ctrl+C** to stop the dashboard and website.
 
-```text
-Academy preview at http://127.0.0.1:4173
-```
+If Aspire is already running in the background, run `aspire ps --format Json` and open the `dashboardUrl` for `online-academy/aspire-apphost/apphost.mts`. To stop that session from the project folder, run `aspire stop --apphost aspire-apphost/apphost.mts`.
 
-Open [the local homepage](http://127.0.0.1:4173/) in your browser. Leave Terminal running while you work. To stop the server, press **Ctrl+C**. After editing the site, restart it and refresh the browser.
+The [TypeScript AppHost](aspire-apphost/apphost.mts) runs the existing `npm run dev` command, exposes the website at [http://localhost:4173](http://localhost:4173/), and checks the homepage for readiness. The server creates its local SQLite database on first startup.
 
-The project uses Node.js built-in modules. The start command builds the homepage and creates the local SQLite database on its first run.
+To run the website directly without the dashboard, stop Aspire first and use `npm run dev` in the project folder. Both launch methods use port 4173 and the same local database. After editing the site, restart it and refresh the browser.
 
 The homepage includes:
 
