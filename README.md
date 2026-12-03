@@ -1,6 +1,6 @@
 # Online Academy
 
-Online Academy is a Georgian-language website for IT Business Analysis and Manual QA courses. Students can compare the programs and request a callback. JavaScript components generate the homepage during the build. Local inquiries use SQLite, and hosted inquiries use Cloudflare D1.
+A Georgian online academy for practical IT training. The website lets students compare courses and request a callback. JavaScript components generate the homepage during the build. Local inquiries use SQLite, and hosted inquiries use Cloudflare D1.
 
 ## Run locally
 
