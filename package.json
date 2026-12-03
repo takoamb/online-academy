@@ -9,7 +9,7 @@
     "dev": "node scripts/dev.js",
     "build": "node scripts/build.js",
     "test": "node --test",
-    "aspire:start": "npm --prefix aspire-apphost run aspire:start",
+    "aspire:start": "node scripts/start-aspire.js",
     "aspire:build": "npm --prefix aspire-apphost run aspire:build",
     "aspire:dev": "npm --prefix aspire-apphost run aspire:dev"
   }
