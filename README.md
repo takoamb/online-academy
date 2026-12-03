@@ -4,13 +4,43 @@ Online Academy is a Georgian-language website for IT Business Analysis and Manua
 
 ## Run locally
 
-Install Node.js 22.13 or newer. From the project folder, start the development server:
+### First-time setup
+
+Open Terminal on your Mac. You’ll need Git and Node.js 22.13 or newer with npm. Check the installed versions:
 
 ```bash
+git --version
+node --version
+npm --version
+```
+
+If Node.js is missing or too old, install the current LTS release from the [Node.js download page](https://nodejs.org/en/download), reopen Terminal, and check the version again.
+
+If you already have `~/Projects/online-academy`, skip to **Start the application**. On a new Mac, use a GitHub account with access to the private repository and clone it once:
+
+```bash
+mkdir -p ~/Projects
+git clone https://github.com/takoamb/online-academy.git ~/Projects/online-academy
+```
+
+### Start the application
+
+Run these commands in Terminal each time you want to start the site:
+
+```bash
+cd ~/Projects/online-academy
 npm run dev
 ```
 
-Open [the local homepage](http://127.0.0.1:4173/). The command builds the site, opens the local database, and starts the server. After editing the site, press Ctrl+C and run the command again to see your changes.
+Wait for this line:
+
+```text
+Academy preview at http://127.0.0.1:4173
+```
+
+Open [the local homepage](http://127.0.0.1:4173/) in your browser. Leave Terminal running while you work. To stop the server, press **Ctrl+C**. After editing the site, restart it and refresh the browser.
+
+The project uses Node.js built-in modules. The start command builds the homepage and creates the local SQLite database on its first run.
 
 The homepage includes:
 
