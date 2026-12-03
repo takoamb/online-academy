@@ -41,11 +41,9 @@ cd ~/Projects/online-academy
 aspire run
 ```
 
-On the first run, Aspire restores its SDK and the AppHost’s npm dependencies. Open the dashboard link printed in Terminal, select the **web** resource, and click its **http** endpoint to open Online Academy. Select **Console logs** to see the web server’s output. Keep Terminal open and press **Ctrl+C** to stop the dashboard and website.
+On the first run, Aspire restores its SDK and the AppHost’s npm dependencies. Open the dashboard link printed in Terminal, select the **web** resource, and click its **http** endpoint to open Online Academy. Keep Terminal open and press **Ctrl+C** to stop the dashboard and website.
 
 If Aspire is already running in the background, run `aspire ps --format Json` and open the `dashboardUrl` for `online-academy/aspire-apphost/apphost.mts`. To stop that session from the project folder, run `aspire stop --apphost aspire-apphost/apphost.mts`.
-
-The [TypeScript AppHost](aspire-apphost/apphost.mts) runs the existing `npm run dev` command, exposes the website at [http://localhost:4173](http://localhost:4173/), and checks the homepage for readiness. The server creates its local SQLite database on first startup.
 
 To run the website directly without the dashboard, stop Aspire first and use `npm run dev` in the project folder. Both launch methods use port 4173 and the same local database. After editing the site, restart it and refresh the browser.
 
@@ -55,6 +53,15 @@ The homepage includes:
 - [Lecturers](http://127.0.0.1:4173/#lecturers) and [learning format](http://127.0.0.1:4173/#process) — see who teaches and how the courses work.
 - [Frequently asked questions](http://127.0.0.1:4173/#faq) — read answers about studying and enrollment.
 - [Callback form](http://127.0.0.1:4173/#apply) — leave a name, international phone number, and course preference. Choosing a course above the form selects it here.
+
+## Aspire resources
+
+The [TypeScript AppHost](aspire-apphost/apphost.mts) starts one application resource, `web`, by running `npm run dev` in the project folder.
+
+- **Aspire dashboard** — [https://localhost:17160](https://localhost:17160/). On your first visit, use the login link printed by `aspire run`. Select **web → Console logs** to read the server output.
+- **Web app** — [http://localhost:4173](http://localhost:4173/). This is the student-facing site.
+- **Readiness check** — Aspire requests `GET /` and expects HTTP 200. This checks whether the homepage responds. Database access is exercised when the callback form saves an inquiry.
+- **Local database** — the web server opens the SQLite file `.local/inquiries.sqlite` directly and creates it on first startup.
 
 ## Callback requests
 
