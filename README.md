@@ -41,7 +41,7 @@ cd ~/Projects/online-academy
 aspire run
 ```
 
-**From Rider:** Open the project folder, select **Online Academy** in the top toolbar’s run configuration dropdown, then click the **Debug** (bug) icon. Use Node.js 24 as the project interpreter in Rider’s Node.js settings. The Debug configuration uses that interpreter to start the academy. Stop it with the red square in Rider.
+**From Rider:** Open the project folder, select **Online Academy** in the top toolbar’s run configuration dropdown, then click the **Debug** (bug) icon. Use Node.js 24 as the project interpreter in Rider’s Node.js settings. The launcher uses a compatible Node runtime for both Aspire and the web server. If Rider supplies an older runtime, the launcher checks the other installed Node executables on its path and the standard macOS install locations. Stop it with the red square in Rider.
 
 On the first run, Aspire restores its SDK and the AppHost’s npm dependencies. Open the dashboard link printed in Terminal, select the **web** resource, and click its **http** endpoint to open Online Academy. Keep Terminal open and press **Ctrl+C** to stop the dashboard and website.
 

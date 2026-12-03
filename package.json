@@ -6,10 +6,10 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "dev": "node scripts/dev.js",
+    "dev": "node scripts/launch.js web",
     "build": "node scripts/build.js",
     "test": "node --test",
-    "aspire:start": "node scripts/start-aspire.js",
+    "aspire:start": "node scripts/launch.js aspire",
     "aspire:build": "npm --prefix aspire-apphost run aspire:build",
     "aspire:dev": "npm --prefix aspire-apphost run aspire:dev"
   }
