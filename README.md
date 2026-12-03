@@ -1,4 +1,4 @@
-# ონლაინ IT აკადემია
+# Online Academy
 
 A Georgian-language course and callback website for IT Business Analysis and Manual QA.
 
