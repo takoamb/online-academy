@@ -13,7 +13,7 @@ These rules apply to any AI agent that changes this repository (Claude Code, Cod
 - Commit after each step that builds and passes the tests. Do not commit broken code.
 - Keep commits small and focused: one logical change per commit.
 - Write the subject line in the imperative, up to about 70 characters, describing the result: "Limit callback requests per phone number", not "Test commit" or "fixes".
-- Push the branch at least once per working session, so work is not lost.
+- Push the branch after every commit. Agent environments can be reset at any time, so unpushed work can be lost, and each push runs the automated check.
 
 ## Before every push
 
@@ -29,7 +29,7 @@ If you change server code in `server/`, add or update a test in `test/`.
 ## Pull requests
 
 - Open a pull request into `main` using the template, and fill in every section.
-- Never merge your own pull request. A human reviewer approves and merges it.
+- Never merge your own pull request. The other maintainer reviews and approves it; see [CONTRIBUTING.md](CONTRIBUTING.md#review-and-approval).
 - Ask before opening a pull request if the person you are working with has not asked for one.
 
 ## Never commit

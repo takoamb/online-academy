@@ -17,19 +17,20 @@ This page explains how changes get from a branch to the live site. AI agents fol
    ```
 4. Push the branch and open a pull request into `main`. Fill in the template.
 5. GitHub runs the build and tests automatically. A pull request with a failing check is not reviewed.
-6. A reviewer approves the pull request. The author or the reviewer merges it; nobody merges a pull request without an approval.
+6. The other maintainer reviews and approves the pull request, then it is merged. Nobody merges a pull request without an approval.
 7. Delete the branch after merging.
 
 ## Commit messages
 
 - Imperative, specific, up to about 70 characters: "Add rate limit to callback form".
 - Avoid messages such as "Test commit", "fix" or "wip" on branches that will be merged.
-- Commit whenever a step works; push at least once a day.
+- Commit whenever a step works, and push after each commit. At the latest, push before you stop working for the day.
 
 ## Review and approval
 
-- Reviewer: Tako Ambokadze.
-- At least one approval is required before merging into `main`.
+- The repository has two maintainers, Tako Ambokadze and a second maintainer. Each works directly or through their own AI agents.
+- A pull request is reviewed by the maintainer who did not open it. Work an AI agent did counts as the work of the maintainer who directed it, so that maintainer cannot approve it.
+- At least one approval from the other maintainer is required before merging into `main`.
 - The reviewer checks that the change does what the pull request says, that tests cover new server behaviour, and that nothing from the "Never commit" list is included.
 
 ## Releasing
