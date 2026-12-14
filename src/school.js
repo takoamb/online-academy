@@ -1,3 +1,6 @@
+import { lecturers } from './content.js';
+import { escapeHtml } from './escape.js';
+
 export function renderHero() {
   return `<section id="top" class="anchor hero" style="position:relative;overflow:hidden;min-height:600px;display:flex;align-items:center;padding-top:96px;padding-bottom:96px;background:#E2E8F0">
   <div aria-hidden="true" class="hero-ph" style="position:absolute;top:0;left:0;width:100%;height:100%;background-color:#DCE3EC">
@@ -23,6 +26,31 @@ export function renderHero() {
 </section>`;
 }
 
+const lecturerThemes = { ba: ['#EFF6FF', '#1D4ED8'], qa: ['#F0FDFA', '#0F766E'] };
+
+function renderPhoto(lecturer) {
+  if (lecturer.photo) return `<img class="lecturer-photo" src="${escapeHtml(lecturer.photo)}" alt="${escapeHtml(lecturer.name)}" width="112" height="112" loading="lazy">`;
+  return `<div class="lecturer-photo lecturer-photo-empty" role="img" aria-label="ლექტორის ფოტოს ადგილი">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+    <span>ფოტო</span>
+  </div>`;
+}
+
+function renderLecturer(lecturer) {
+  const [tint, color] = lecturerThemes[lecturer.course];
+  return `<article class="s6 lecturer">
+    ${renderPhoto(lecturer)}
+    <div class="lecturer-text">
+      <span class="lecturer-role" style="background:${tint};color:${color}">${escapeHtml(lecturer.role)}</span>
+      <h3>${escapeHtml(lecturer.name)}</h3>
+      <p class="lecturer-company">${escapeHtml(lecturer.company)}</p>
+      <p class="lecturer-experience">${escapeHtml(lecturer.experience)}</p>
+      <p class="lecturer-bio">${escapeHtml(lecturer.bio)}</p>
+      <p class="lecturer-course">კურსი: <strong>${escapeHtml(lecturer.courseTitle)}</strong></p>
+    </div>
+  </article>`;
+}
+
 export function renderLecturers() {
   return `<section id="lecturers" class="sec anchor" style="background:#FFFFFF;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0">
   <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
@@ -31,32 +59,7 @@ export function renderLecturers() {
       <h2 class="h2">გაიცანი ლექტორები</h2>
     </div>
     <div class="g12" style="row-gap:24px">
-      <article class="s6" style="display:flex;flex-wrap:wrap;gap:24px;padding:32px;border:1px solid #E2E8F0;border-radius:16px;background:#F8FAFC">
-        <div role="img" aria-label="ლექტორის ფოტოს ადგილი" style="width:112px;height:112px;flex:none;border-radius:16px;background:#E2E8F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#64748B">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
-          <span style="font-size:12px;font-weight:600;color:#475569">ფოტო</span>
-        </div>
-        <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:8px">
-          <span style="align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:#EFF6FF;color:#1D4ED8">IT Business Analyst</span>
-          <h3 style="font-size:22px;line-height:1.4;font-weight:700"><span class="ph">[ლექტორის სახელი]</span></h3>
-          <p style="font-size:16px;color:#475569">[ლექტორის გამოცდილება]</p>
-          <p class="lecturer-bio">[მოკლე ბიოგრაფია: 2–3 წინადადება ლექტორის პრაქტიკულ გამოცდილებასა და სწავლების მიდგომაზე]</p>
-          <p style="font-size:15px;color:#475569">კურსი: <strong style="color:#0F172A;font-weight:600">IT ბიზნეს ანალიზი</strong></p>
-        </div>
-      </article>
-      <article class="s6" style="display:flex;flex-wrap:wrap;gap:24px;padding:32px;border:1px solid #E2E8F0;border-radius:16px;background:#F8FAFC">
-        <div role="img" aria-label="ლექტორის ფოტოს ადგილი" style="width:112px;height:112px;flex:none;border-radius:16px;background:#E2E8F0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#64748B">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
-          <span style="font-size:12px;font-weight:600;color:#475569">ფოტო</span>
-        </div>
-        <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:8px">
-          <span style="align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:#F0FDFA;color:#0F766E">QA Lecturer</span>
-          <h3 style="font-size:22px;line-height:1.4;font-weight:700"><span class="ph">[ლექტორის სახელი]</span></h3>
-          <p style="font-size:16px;color:#475569">[ლექტორის გამოცდილება]</p>
-          <p class="lecturer-bio">[მოკლე ბიოგრაფია: 2–3 წინადადება ლექტორის პრაქტიკულ გამოცდილებასა და სწავლების მიდგომაზე]</p>
-          <p style="font-size:15px;color:#475569">კურსი: <strong style="color:#0F172A;font-weight:600">Manual QA</strong></p>
-        </div>
-      </article>
+      ${lecturers.map(renderLecturer).join('')}
     </div>
   </div>
 </section>`;
@@ -68,7 +71,6 @@ export function renderLearningFormat() {
     <div style="display:flex;flex-direction:column;gap:12px;max-width:720px;align-items:flex-start">
       <p class="eyebrow">სწავლის პროცესი</p>
       <h2 class="h2">როგორ ვსწავლობთ</h2>
-      <span class="draft">სამუშაო ვერსია — დასადასტურებელია</span>
     </div>
     <ol class="steps" style="list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
       <li style="display:flex;flex-direction:column;gap:12px;padding:28px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px">

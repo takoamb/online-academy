@@ -17,6 +17,7 @@ if (!reduce.matches && 'IntersectionObserver' in window) {
     heading.classList.add('reveal');
     reveal.observe(heading);
   }
+  for (const bar of document.querySelectorAll('.split')) reveal.observe(bar);
   for (const facts of document.querySelectorAll('.facts, .syl-facts')) {
     facts.querySelectorAll('.num').forEach((number, index) => number.style.setProperty('--i', index));
     reveal.observe(facts);

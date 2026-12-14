@@ -83,7 +83,6 @@ export function renderPolicyDialog() {
   return `<dialog id="policy" aria-labelledby="policy-title">
   <header class="policy-header">
     <div>
-      <p class="draft">სამუშაო ვერსია — საბოლოო იურიდიული ტექსტი არ არის</p>
       <h2 id="policy-title"></h2>
     </div>
     <button id="dismiss-policy" type="button" aria-label="დახურვა" autofocus>

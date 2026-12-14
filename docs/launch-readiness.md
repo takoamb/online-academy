@@ -16,13 +16,15 @@ Run `npm run check:launch` to see which placeholders are still on the page. It e
 | 6 | Notify an owner on each new callback request | `server/inquiries.js` | Business picks channel → Dev | Not started. Needs a channel (email API, Telegram bot, or Cloudflare Email Routing) and a secret stored in hosting, not in Git. |
 | 7 | Apply `drizzle/0000_inquiries.sql` to production D1 | Sites database tools | Ops | Not verifiable from the repo. Confirm in Sites. |
 | 8 | Custom domain and HTTPS | Sites / DNS | Ops | Not verifiable from the repo. |
-| 9 | **New:** remove the "სამუშაო ვერსია" draft labels | `src/courses.js`, `src/school.js`, `src/faq.js`, `src/layout.js` | Dev, after content sign-off | 7 labels visible on the page. Not on the original list. |
+| 9 | **New:** remove the "სამუშაო ვერსია" draft labels | `src/courses.js`, `src/school.js`, `src/faq.js`, `src/layout.js` | Dev | Done: all draft labels removed. Placeholders in square brackets are still visible until content arrives. |
 | 10 | **New:** hero background photo | `src/school.js` `renderHero` | Business supplies image | Placeholder box is visible to visitors. |
 | 11 | **New:** confirm the "how we learn" section | `src/school.js` `renderLearningFormat` | Business | Marked "to be confirmed". |
 
 ## Added on this branch
 
 - BA syllabus page at `/syllabus/ba`, built from `src/content.js`. The course card shows module titles and links to it. It prints to PDF. Its apply buttons open the homepage form with BA preselected (`/?course=ba#apply`). QA gets a page once `syllabus` is added to its entry.
+- Syllabus modules grouped by month and opening on tap; theory/practice bar (30/70); final project preview (BRD contents, user story template, empty slot for a real student sample).
+- Lecturer cards built from `lecturers` in `src/content.js`: photo, role, company, experience, bio. All empty until details arrive; set `photo` to an image path under `public/`.
 
 ## Should have
 

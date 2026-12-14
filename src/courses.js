@@ -1,5 +1,6 @@
 import { courses } from './content.js';
 import { escapeHtml, withNumbers } from './escape.js';
+import { renderSplit, byMonth, monthLabel } from './parts.js';
 
 const themes = {
   ba: { color: "#1D4ED8", tint: "#EFF6FF", icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"></rect><rect x="14" y="13" width="7" height="7" rx="1.5"></rect><path d="M10 7.5h4.5v5.5"></path></svg>` },
@@ -9,6 +10,13 @@ const themes = {
 function renderModule(module) {
   if (typeof module === 'string') return `<span>${escapeHtml(module)}</span>`;
   return `<span class="mod"><span class="mod-title">${escapeHtml(module.title)}</span><span class="mod-when">${escapeHtml(module.when)}</span></span>`;
+}
+
+function renderModuleList(course, theme) {
+  const item = ({ module, index }) => `<li><span class="n" style="background:${theme.tint};color:${theme.color}">${index + 1}</span>${renderModule(module)}</li>`;
+  const list = (items) => `<ol class="mods" start="${items[0].index + 1}" style="list-style:none;padding:0;font-size:16px;line-height:1.5">${items.map(item).join('')}</ol>`;
+  if (typeof course.modules[0] === 'string') return list(course.modules.map((module, index) => ({ module, index })));
+  return byMonth(course.modules).map(group => `<p class="mods-month">${escapeHtml(monthLabel(group))}</p>${list(group.items)}`).join('');
 }
 
 function renderCourseCard(course) {
@@ -25,7 +33,6 @@ function renderCourseCard(course) {
   <div style="display:flex;flex-direction:column;gap:12px">
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px">
       <h4 style="font-size:16px;font-weight:700">რას ისწავლი</h4>
-      <span class="draft">სამუშაო ვერსია</span>
     </div>
     <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:8px">
       ${course.outcomes.map(outcome => `<li style="display:flex;gap:10px;align-items:flex-start;font-size:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${theme.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l5 5 9-10"></path></svg>${escapeHtml(outcome)}</li>`).join('')}
@@ -39,16 +46,14 @@ function renderCourseCard(course) {
     <div class="fact-wide"><dt>წინაპირობა</dt><dd>${escapeHtml(course.prerequisite)}</dd></div>
     <div class="fact-wide"><dt>ლექტორი</dt><dd>${escapeHtml(course.lecturer)}</dd></div>
   </dl>
+  ${course.syllabus?.split ? renderSplit(course.syllabus.split) : ''}
   <div style="display:flex;flex-direction:column;gap:12px">
     <button type="button" class="acc" aria-expanded="false" aria-controls="${course.id}-syllabus">
       <span>ნახე პროგრამა</span>
       <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </button>
     <div hidden id="${course.id}-syllabus" role="region" aria-label="${escapeHtml(course.syllabusLabel)}" style="display:flex;flex-direction:column;gap:8px;padding:16px 20px;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC">
-      <span class="draft" style="align-self:flex-start">პროგრამის სამუშაო ვერსია</span>
-      <ol class="mods" style="list-style:none;padding:0;font-size:16px;line-height:1.5">
-        ${course.modules.map((module, index) => `<li><span class="n" style="background:${theme.tint};color:${theme.color}">${index + 1}</span>${renderModule(module)}</li>`).join('')}
-      </ol>
+      ${renderModuleList(course, theme)}
       ${course.syllabus ? `<a class="mod-extra textlink" href="/syllabus/${course.id}">სრული სილაბუსი: თემები, პრაქტიკა, ფინალური პროექტი და შეფასება →</a>` : ''}
     </div>
     <a class="btn btn-primary" href="#apply" data-course="${course.id}" style="width:100%">მაინტერესებს კურსი<span class="btn-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
