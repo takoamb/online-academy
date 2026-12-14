@@ -20,6 +20,10 @@ Run `npm run check:launch` to see which placeholders are still on the page. It e
 | 10 | **New:** hero background photo | `src/school.js` `renderHero` | Business supplies image | Placeholder box is visible to visitors. |
 | 11 | **New:** confirm the "how we learn" section | `src/school.js` `renderLearningFormat` | Business | Marked "to be confirmed". |
 
+## Added on this branch
+
+- BA syllabus page at `/syllabus/ba`, built from `src/content.js`. The course card shows module titles and links to it. It prints to PDF. Its apply buttons open the homepage form with BA preselected (`/?course=ba#apply`). QA gets a page once `syllabus` is added to its entry.
+
 ## Should have
 
 | Item | Notes |

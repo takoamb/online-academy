@@ -18,6 +18,17 @@ test('the homepage and static files are served with their content types', async 
   assert.equal((await get('/app.js')).headers.get('Content-Type'), 'text/javascript');
 });
 
+test('each detailed course has a syllabus page linked from its card', async () => {
+  const page = await get('/syllabus/ba');
+  assert.equal(page.status, 200);
+  assert.match(page.headers.get('Content-Type'), /^text\/html/);
+  const html = await page.text();
+  assert.equal(html.match(/class="syl-module"/g).length, 12);
+  assert.match(html, /href="\/\?course=ba#apply"/);
+  assert.match(await (await get('/')).text(), /href="\/syllabus\/ba"/);
+  assert.equal((await get('/syllabus/qa')).status, 404);
+});
+
 test('HEAD returns headers without a body', async () => {
   const response = await get('/', { method: 'HEAD' });
   assert.equal(response.status, 200);

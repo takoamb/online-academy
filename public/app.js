@@ -178,3 +178,9 @@ form.addEventListener('submit', async (event) => {
     setBusy(false);
   }
 });
+
+const requestedCourse = new URLSearchParams(location.search).get('course');
+if (form.querySelector(`[name="course"][value="${CSS.escape(requestedCourse ?? '')}"]`)) {
+  form.elements.course.value = requestedCourse;
+  history.replaceState(null, '', location.pathname + location.hash);
+}

@@ -1,14 +1,16 @@
 // Lists content that must be filled in before public launch.
 // Exits with code 1 while any placeholder or draft label remains on the page.
 import { renderPage } from '../src/page.js';
+import { syllabusPages } from '../src/syllabus.js';
 
-const html = renderPage();
+const html = renderPage() + syllabusPages.map(([, page]) => page).join('');
 const placeholders = new Map();
 for (const [text] of html.matchAll(/\[[^\]<>"=]{2,}\]/g)) {
   placeholders.set(text, (placeholders.get(text) ?? 0) + 1);
 }
 const drafts = (html.match(/class="draft"/g) ?? []).length;
-const head = html.slice(0, html.indexOf('</head>'));
+const homepage = renderPage();
+const head = homepage.slice(0, homepage.indexOf('</head>'));
 const missingHead = [
   ['favicon', /rel="icon"/],
   ['Open Graph tags', /property="og:/]

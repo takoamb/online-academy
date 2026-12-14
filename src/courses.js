@@ -8,12 +8,7 @@ const themes = {
 
 function renderModule(module) {
   if (typeof module === 'string') return `<span>${escapeHtml(module)}</span>`;
-  return `<div class="mod">
-    <span class="mod-title">${escapeHtml(module.title)}</span>
-    <span class="mod-when">${escapeHtml(module.when)}</span>
-    <span class="mod-topics">${module.topics.map(escapeHtml).join(' · ')}</span>
-    <span class="mod-practice"><strong>პრაქტიკა:</strong> ${escapeHtml(module.practice)}</span>
-  </div>`;
+  return `<span class="mod"><span class="mod-title">${escapeHtml(module.title)}</span><span class="mod-when">${escapeHtml(module.when)}</span></span>`;
 }
 
 function renderCourseCard(course) {
@@ -54,8 +49,7 @@ function renderCourseCard(course) {
       <ol class="mods" style="list-style:none;padding:0;font-size:16px;line-height:1.5">
         ${course.modules.map((module, index) => `<li><span class="n" style="background:${theme.tint};color:${theme.color}">${index + 1}</span>${renderModule(module)}</li>`).join('')}
       </ol>
-      ${course.tools ? `<p class="mod-extra"><strong>ინსტრუმენტები:</strong> ${course.tools.map(escapeHtml).join(', ')}</p>` : ''}
-      ${course.assessment ? `<p class="mod-extra">${escapeHtml(course.assessment)}</p>` : ''}
+      ${course.syllabus ? `<a class="mod-extra textlink" href="/syllabus/${course.id}">სრული სილაბუსი: თემები, პრაქტიკა, ფინალური პროექტი და შეფასება →</a>` : ''}
     </div>
     <a class="btn btn-primary" href="#apply" data-course="${course.id}" style="width:100%">მაინტერესებს კურსი</a>
   </div>
