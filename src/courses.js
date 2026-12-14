@@ -40,9 +40,9 @@ function renderCourseCard(course) {
     <div><dt>ფორმატი</dt><dd>ონლაინ</dd></div>
     <div><dt>ხანგრძლივობა</dt><dd>${escapeHtml(course.duration)}</dd></div>
     <div><dt>განრიგი</dt><dd>${escapeHtml(course.schedule)}</dd></div>
-    <div><dt>წინაპირობა</dt><dd>${escapeHtml(course.prerequisite)}</dd></div>
     <div><dt>კურსის ღირებულება</dt><dd>${escapeHtml(course.price)}</dd></div>
-    <div><dt>ლექტორი</dt><dd>${escapeHtml(course.lecturer)}</dd></div>
+    <div class="fact-wide"><dt>წინაპირობა</dt><dd>${escapeHtml(course.prerequisite)}</dd></div>
+    <div class="fact-wide"><dt>ლექტორი</dt><dd>${escapeHtml(course.lecturer)}</dd></div>
   </dl>
   <div style="display:flex;flex-direction:column;gap:12px">
     <button type="button" class="acc" aria-expanded="false" aria-controls="${course.id}-syllabus">
