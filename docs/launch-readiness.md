@@ -8,7 +8,7 @@ Run `npm run check:launch` to see which placeholders are still on the page. It e
 
 | # | Item | Where | Owner | Status |
 |---|------|-------|-------|--------|
-| 1 | Course price, duration and schedule for BA and QA | `src/courses.js` (hard-coded in the card; move to `src/content.js`) | Business | Open: `[ფასი]`, `[ხანგრძლივობა]`. No schedule or start date field exists yet. |
+| 1 | Course price, duration and schedule for BA and QA | `src/courses.js` (hard-coded in the card; move to `src/content.js`) | Business | BA: duration, weekly schedule, prerequisite and 12-module syllabus filled in. Open: price for both, QA duration/schedule/prerequisite, start dates. |
 | 2 | Lecturer names, experience, bios and photos | `src/school.js`, `src/courses.js` (lecturer row in each card) | Business | Open: 4 name placeholders, 2 experience, 2 bios, 2 photo placeholders |
 | 3 | Footer contact email and phone | `src/layout.js` footer **and** privacy policy contact line | Business | Open: 2 places each |
 | 4 | Privacy policy and terms text | `src/layout.js` `renderPolicyDialog` | Business / legal | Open: 9 placeholders, including two "last updated" dates |

@@ -6,6 +6,16 @@ const themes = {
   qa: { color: "#0F766E", tint: "#F0FDFA", icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 12l3 3 5-6"></path></svg>` }
 };
 
+function renderModule(module) {
+  if (typeof module === 'string') return `<span>${escapeHtml(module)}</span>`;
+  return `<div class="mod">
+    <span class="mod-title">${escapeHtml(module.title)}</span>
+    <span class="mod-when">${escapeHtml(module.when)}</span>
+    <span class="mod-topics">${module.topics.map(escapeHtml).join(' · ')}</span>
+    <span class="mod-practice"><strong>პრაქტიკა:</strong> ${escapeHtml(module.practice)}</span>
+  </div>`;
+}
+
 function renderCourseCard(course) {
   const theme = themes[course.id];
   return `<article class="s6 card" aria-labelledby="c-${course.id}-title" style="display:flex;flex-direction:column;gap:18px;padding:28px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:16px;border-top:4px solid ${theme.color}">
@@ -28,9 +38,11 @@ function renderCourseCard(course) {
   </div>
   <dl class="facts">
     <div><dt>ფორმატი</dt><dd>ონლაინ</dd></div>
-    <div><dt>ხანგრძლივობა</dt><dd>[ხანგრძლივობა]</dd></div>
-    <div><dt>კურსის ღირებულება</dt><dd>[ფასი] ₾</dd></div>
-    <div><dt>ლექტორი</dt><dd>[ლექტორის სახელი]</dd></div>
+    <div><dt>ხანგრძლივობა</dt><dd>${escapeHtml(course.duration)}</dd></div>
+    <div><dt>განრიგი</dt><dd>${escapeHtml(course.schedule)}</dd></div>
+    <div><dt>წინაპირობა</dt><dd>${escapeHtml(course.prerequisite)}</dd></div>
+    <div><dt>კურსის ღირებულება</dt><dd>${escapeHtml(course.price)}</dd></div>
+    <div><dt>ლექტორი</dt><dd>${escapeHtml(course.lecturer)}</dd></div>
   </dl>
   <div style="display:flex;flex-direction:column;gap:12px">
     <button type="button" class="acc" aria-expanded="false" aria-controls="${course.id}-syllabus">
@@ -40,8 +52,10 @@ function renderCourseCard(course) {
     <div hidden id="${course.id}-syllabus" role="region" aria-label="${escapeHtml(course.syllabusLabel)}" style="display:flex;flex-direction:column;gap:8px;padding:16px 20px;border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC">
       <span class="draft" style="align-self:flex-start">პროგრამის სამუშაო ვერსია</span>
       <ol class="mods" style="list-style:none;padding:0;font-size:16px;line-height:1.5">
-        ${course.modules.map((topic, index) => `<li><span class="n" style="background:${theme.tint};color:${theme.color}">${index + 1}</span><span>${escapeHtml(topic)}</span></li>`).join('')}
+        ${course.modules.map((module, index) => `<li><span class="n" style="background:${theme.tint};color:${theme.color}">${index + 1}</span>${renderModule(module)}</li>`).join('')}
       </ol>
+      ${course.tools ? `<p class="mod-extra"><strong>ინსტრუმენტები:</strong> ${course.tools.map(escapeHtml).join(', ')}</p>` : ''}
+      ${course.assessment ? `<p class="mod-extra">${escapeHtml(course.assessment)}</p>` : ''}
     </div>
     <a class="btn btn-primary" href="#apply" data-course="${course.id}" style="width:100%">მაინტერესებს კურსი</a>
   </div>
