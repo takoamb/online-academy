@@ -110,6 +110,40 @@ function validate(data) {
   return (name && nameField) || (phone && phoneField) || (course && radios[0]);
 }
 
+function shakeInvalid() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const groups = [[nameField, nameField.closest('.formfield')], [phoneField, phoneField.closest('.formfield')], [radios[0], courseOptions]];
+  for (const [control, group] of groups) {
+    if (control.getAttribute('aria-invalid') !== 'true') continue;
+    group.classList.remove('shake');
+    void group.offsetWidth;
+    group.classList.add('shake');
+  }
+}
+
+// The toast repeats feedback that the form already announces to screen readers, so it has no live region.
+const toast = one('#toast');
+const toastIcons = {
+  success: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>',
+  error: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17v.5"></path></svg>'
+};
+let toastTimer;
+function closeToast() {
+  clearTimeout(toastTimer);
+  toast.classList.remove('open');
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 250);
+}
+function showToast(message, kind) {
+  clearTimeout(toastTimer);
+  toast.querySelector('.toast-text').textContent = message;
+  toast.querySelector('.toast-icon').innerHTML = toastIcons[kind];
+  toast.classList.toggle('error', kind === 'error');
+  toast.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => toast.classList.add('open')));
+  toastTimer = setTimeout(closeToast, 4000);
+}
+toast.querySelector('.toast-close').addEventListener('click', closeToast);
+
 function formData() {
   return {
     name: nameField.value.trim(),
@@ -150,6 +184,7 @@ form.addEventListener('submit', async (event) => {
   const firstInvalid = validate(data);
   if (firstInvalid) {
     error.hidden = true;
+    shakeInvalid();
     firstInvalid.focus();
     return;
   }
@@ -172,8 +207,10 @@ form.addEventListener('submit', async (event) => {
     form.hidden = true;
     receipt.hidden = false;
     receipt.focus();
+    showToast('განაცხადი გაიგზავნა', 'success');
   } catch {
     error.hidden = false;
+    showToast('განაცხადი ვერ გაიგზავნა', 'error');
   } finally {
     setBusy(false);
   }

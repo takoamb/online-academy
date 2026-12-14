@@ -14,6 +14,7 @@ export function renderPage() {
     <meta name="description" content="შეადარე IT ბიზნეს ანალიზისა და Manual QA-ის ონლაინ კურსები, გაეცანი პროგრამებს და დატოვე განაცხადი.">
     <link rel="stylesheet" href="/styles.css">
     <script type="module" src="/app.js"></script>
+    <script type="module" src="/motion.js"></script>
   </head>
   <body>
     <div style="width:100%">

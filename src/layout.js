@@ -69,6 +69,11 @@ export function renderFooter() {
 <a href="#top" class="totop" hidden aria-label="მაღლა დაბრუნება" title="მაღლა დაბრუნება">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
 </a>
+<div class="toast" id="toast" hidden>
+  <span class="toast-icon" aria-hidden="true"></span>
+  <span class="toast-text"></span>
+  <button type="button" class="toast-close" aria-label="შეტყობინების დახურვა"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
 <div class="sticky-cta" hidden style="z-index:15;padding:12px 20px 16px;background:#FFFFFF;border-top:1px solid #E2E8F0;box-shadow:0 -8px 20px rgba(15,23,42,0.06)">
   <a class="btn btn-primary" href="#apply" style="width:100%">დატოვე განაცხადი</a>
 </div>`;

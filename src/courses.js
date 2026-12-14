@@ -1,5 +1,5 @@
 import { courses } from './content.js';
-import { escapeHtml } from './escape.js';
+import { escapeHtml, withNumbers } from './escape.js';
 
 const themes = {
   ba: { color: "#1D4ED8", tint: "#EFF6FF", icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"></rect><rect x="14" y="13" width="7" height="7" rx="1.5"></rect><path d="M10 7.5h4.5v5.5"></path></svg>` },
@@ -33,8 +33,8 @@ function renderCourseCard(course) {
   </div>
   <dl class="facts">
     <div><dt>ფორმატი</dt><dd>ონლაინ</dd></div>
-    <div><dt>ხანგრძლივობა</dt><dd>${escapeHtml(course.duration)}</dd></div>
-    <div><dt>განრიგი</dt><dd>${escapeHtml(course.schedule)}</dd></div>
+    <div><dt>ხანგრძლივობა</dt><dd>${withNumbers(course.duration)}</dd></div>
+    <div><dt>განრიგი</dt><dd>${withNumbers(course.schedule)}</dd></div>
     <div><dt>კურსის ღირებულება</dt><dd>${escapeHtml(course.price)}</dd></div>
     <div class="fact-wide"><dt>წინაპირობა</dt><dd>${escapeHtml(course.prerequisite)}</dd></div>
     <div class="fact-wide"><dt>ლექტორი</dt><dd>${escapeHtml(course.lecturer)}</dd></div>
@@ -51,7 +51,7 @@ function renderCourseCard(course) {
       </ol>
       ${course.syllabus ? `<a class="mod-extra textlink" href="/syllabus/${course.id}">სრული სილაბუსი: თემები, პრაქტიკა, ფინალური პროექტი და შეფასება →</a>` : ''}
     </div>
-    <a class="btn btn-primary" href="#apply" data-course="${course.id}" style="width:100%">მაინტერესებს კურსი</a>
+    <a class="btn btn-primary" href="#apply" data-course="${course.id}" style="width:100%">მაინტერესებს კურსი<span class="btn-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
   </div>
 </article>`;
 }

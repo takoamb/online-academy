@@ -1,5 +1,5 @@
 import { courses } from './content.js';
-import { escapeHtml } from './escape.js';
+import { escapeHtml, withNumbers } from './escape.js';
 
 const check = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>`;
 const logo = `<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0F172A"></rect><rect x="7" y="9" width="8" height="8" rx="2" fill="#60A5FA"></rect><rect x="17" y="15" width="8" height="8" rx="2" fill="#5EEAD4"></rect><path d="M15 13h4v2" stroke="#FFFFFF" stroke-width="1.5" fill="none"></path></svg>`;
@@ -30,6 +30,7 @@ export function renderSyllabusPage(course) {
     <title>${escapeHtml(course.title)} — სილაბუსი · Online Academy</title>
     <meta name="description" content="${escapeHtml(course.title)}: ${course.modules.length} მოდული, პრაქტიკული დავალებები, ფინალური პროექტი და შეფასების სისტემა.">
     <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/motion.js"></script>
   </head>
   <body class="syl">
     <a class="skip" href="#main">გადადი მთავარ შინაარსზე</a>
@@ -48,7 +49,7 @@ export function renderSyllabusPage(course) {
         <p class="syl-lead">${escapeHtml(syllabus.intro)}</p>
         <span class="draft">სამუშაო ვერსია</span>
         <dl class="syl-facts">
-          ${facts.map(([term, value]) => `<div><dt>${escapeHtml(term)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}
+          ${facts.map(([term, value]) => `<div><dt>${escapeHtml(term)}</dt><dd>${withNumbers(value)}</dd></div>`).join('')}
         </dl>
         <div class="syl-actions">
           <a class="btn btn-primary" href="${apply}">მაინტერესებს კურსი</a>

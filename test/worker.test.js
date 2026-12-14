@@ -54,3 +54,8 @@ test('the inquiry route accepts only POST and rejects other origins', async () =
   const form = await get('/api/inquiries', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: '{}' });
   assert.equal(form.status, 415);
 });
+
+test('numbers in course facts are wrapped for animation without breaking escaped text', async () => {
+  const { withNumbers } = await import('../src/escape.js');
+  assert.equal(withNumbers("it's 24 & 48"), 'it&#39;s <span class="num">24</span> &amp; <span class="num">48</span>');
+});
