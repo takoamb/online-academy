@@ -7,3 +7,6 @@ node_modules/
 
 # Aspire generates local runtime state and SDK modules on restore.
 /.aspire/
+
+# Before/after evidence for merge requests (published to the evidence branch)
+.evidence/
