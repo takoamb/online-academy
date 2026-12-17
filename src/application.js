@@ -15,11 +15,11 @@ export function renderApplication() {
     <div class="s5" style="display:flex;flex-direction:column;gap:16px">
       <p class="eyebrow">განაცხადი</p>
       <h2 class="h2">გაინტერესებს კურსი?</h2>
-      <p style="font-size:18px;color:#475569">დატოვე საკონტაქტო ინფორმაცია და დაგიკავშირდებით დეტალების გასაცნობად.</p>
+      <p style="font-size:18px;color:var(--text-muted)">დატოვე საკონტაქტო ინფორმაცია და დაგიკავშირდებით დეტალების გასაცნობად.</p>
       <ol style="list-style:none;padding:0;margin-top:16px;display:flex;flex-direction:column;gap:16px">
-        <li style="display:flex;gap:14px;align-items:flex-start"><span aria-hidden="true" style="flex:none;width:32px;height:32px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">1</span><span style="font-size:16px;color:#334155;padding-top:3px">შეავსე ფორმა — 1 წუთზე ნაკლები</span></li>
-        <li style="display:flex;gap:14px;align-items:flex-start"><span aria-hidden="true" style="flex:none;width:32px;height:32px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">2</span><span style="font-size:16px;color:#334155;padding-top:3px">დაგიკავშირდებით და გიპასუხებთ კითხვებზე</span></li>
-        <li style="display:flex;gap:14px;align-items:flex-start"><span aria-hidden="true" style="flex:none;width:32px;height:32px;border-radius:999px;border:1px solid #CBD5E1;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">3</span><span style="font-size:16px;color:#334155;padding-top:3px">ერთად შევათანხმებთ ჩარიცხვისა და გადახდის დეტალებს</span></li>
+        <li style="display:flex;gap:14px;align-items:flex-start"><span aria-hidden="true" style="flex:none;width:32px;height:32px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">1</span><span style="font-size:16px;color:var(--text-2);padding-top:3px">შეავსე ფორმა — 1 წუთზე ნაკლები</span></li>
+        <li style="display:flex;gap:14px;align-items:flex-start"><span aria-hidden="true" style="flex:none;width:32px;height:32px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">2</span><span style="font-size:16px;color:var(--text-2);padding-top:3px">დაგიკავშირდებით და გიპასუხებთ კითხვებზე</span></li>
+        <li style="display:flex;gap:14px;align-items:flex-start"><span aria-hidden="true" style="flex:none;width:32px;height:32px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">3</span><span style="font-size:16px;color:var(--text-2);padding-top:3px">ერთად შევათანხმებთ ჩარიცხვისა და გადახდის დეტალებს</span></li>
       </ol>
     </div>
     <div class="s7">

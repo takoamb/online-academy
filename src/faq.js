@@ -10,16 +10,15 @@ function renderQuestion({ question, answer }, index) {
 }
 
 export function renderFaq() {
-  return `<div id="faq" class="anchor" style="background:#FFFFFF;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0">
-  <section class="sec" style="padding-top:96px;padding-bottom:96px;background:#FFFFFF;color:#0F172A;font-family:'Noto Sans Georgian','Noto Sans',system-ui,sans-serif;font-size:17px;line-height:1.7">
+  return `<div id="faq" class="anchor" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <section class="sec" style="padding-top:96px;padding-bottom:96px;background:var(--surface);color:var(--text);font-family:'Noto Sans Georgian','Noto Sans',system-ui,sans-serif;font-size:17px;line-height:1.7">
     <div class="wrap g12" style="row-gap:32px;align-items:start">
       <div class="s4" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
         <p class="eyebrow">კითხვები</p>
         <h2 class="h2">ხშირად დასმული კითხვები</h2>
-        <p style="font-size:16px;color:#475569">ვერ იპოვე პასუხი? დატოვე განაცხადი და დაგიკავშირდებით.</p>
-        <span class="draft">პასუხები დასადასტურებელია</span>
+        <p style="font-size:16px;color:var(--text-muted)">ვერ იპოვე პასუხი? დატოვე განაცხადი და დაგიკავშირდებით.</p>
       </div>
-      <div class="s8" style="border-top:1px solid #E2E8F0">
+      <div class="s8" style="border-top:1px solid var(--border)">
         ${faqs.map(renderQuestion).join('')}
       </div>
     </div>
