@@ -363,6 +363,13 @@ button:focus-visible,a:focus-visible { outline-offset:3px }
   .tilt{transform:none}
 }
 
+/* Print everything, including parts the visitor has not scrolled to yet. */
+@media print{
+  .motion .reveal,.motion .num{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+  .motion .split .split-bar span{transform:none!important;transition:none!important}
+  .split-bar,.split-dot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
 /* Lecturer cards */
 .lecturer{display:flex;flex-wrap:wrap;gap:24px;padding:32px;border:1px solid var(--border);border-radius:16px;background:var(--bg)}
 .lecturer-photo{width:112px;height:112px;flex:none;border-radius:16px;object-fit:cover}
