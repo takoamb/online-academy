@@ -17,6 +17,27 @@ document.addEventListener('keydown', (event) => {
 matchMedia('(max-width:900px)').addEventListener('change', () => setMenu(false));
 one('#year').textContent = new Date().getFullYear();
 
+const themeToggle = one('.theme-toggle');
+const themeColor = one('meta[name="theme-color"]');
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const dark = theme === 'dark';
+  const label = dark ? 'ღია რეჟიმი' : 'მუქი რეჟიმი';
+  themeToggle.setAttribute('aria-pressed', String(dark));
+  themeToggle.title = label;
+  themeColor.content = dark ? '#0B1120' : '#F8FAFC';
+}
+applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+themeToggle.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(theme);
+  try { localStorage.setItem('theme', theme); } catch {}
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+  try { if (localStorage.getItem('theme')) return; } catch {}
+  applyTheme(event.matches ? 'dark' : 'light');
+});
+
 for (const button of document.querySelectorAll('.acc, .q')) {
   button.addEventListener('click', () => {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
