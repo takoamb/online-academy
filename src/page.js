@@ -3,6 +3,7 @@ import { renderHero, renderLecturers, renderLearningFormat } from './school.js';
 import { renderCourses } from './courses.js';
 import { renderFaq } from './faq.js';
 import { renderApplication } from './application.js';
+import { themeScript } from './parts.js';
 
 export function renderPage() {
   return `<!doctype html>
@@ -13,15 +14,10 @@ export function renderPage() {
     <title>Online Academy — IT ბიზნეს ანალიზი და Manual QA</title>
     <meta name="description" content="შეადარე IT ბიზნეს ანალიზისა და Manual QA-ის ონლაინ კურსები, გაეცანი პროგრამებს და დატოვე განაცხადი.">
     <meta name="theme-color" content="#F8FAFC">
-    <script>
-      try {
-        const saved = localStorage.getItem('theme');
-        const theme = saved === 'dark' || saved === 'light' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-      } catch {}
-    </script>
+    ${themeScript}
     <link rel="stylesheet" href="/styles.css">
     <script type="module" src="/app.js"></script>
+    <script type="module" src="/motion.js"></script>
   </head>
   <body>
     <div style="width:100%">

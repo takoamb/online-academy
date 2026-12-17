@@ -17,7 +17,6 @@ export function renderFaq() {
         <p class="eyebrow">კითხვები</p>
         <h2 class="h2">ხშირად დასმული კითხვები</h2>
         <p style="font-size:16px;color:var(--text-muted)">ვერ იპოვე პასუხი? დატოვე განაცხადი და დაგიკავშირდებით.</p>
-        <span class="draft">პასუხები დასადასტურებელია</span>
       </div>
       <div class="s8" style="border-top:1px solid var(--border)">
         ${faqs.map(renderQuestion).join('')}
