@@ -3,6 +3,7 @@
 //
 // shots:      screenshots, on every viewport unless `viewports` limits them.
 //             target: a CSS selector, or 'viewport' for the visible screen.
+//             colorScheme: 'dark' opens the page as a visitor whose device is set to dark.
 // animations: short GIFs recorded in real time after `trigger` runs.
 // checks:     values read from the page, shown in a before/after table.
 // requests:   HTTP requests sent to both servers.
@@ -15,7 +16,21 @@ const fillForm = async (page) => {
   await page.check('input[name="course"][value="ba"]');
 };
 
+// Versions without the button stay as they are.
+const clickThemeToggle = async (page) => {
+  const toggle = page.locator('.theme-toggle');
+  if (await toggle.count()) await toggle.click();
+};
+
 export const shots = [
+  { id: 'home-light', title: 'Homepage, light', path: '/', target: 'viewport', keepChrome: true },
+  { id: 'home-dark', title: 'Homepage after clicking the dark mode button', path: '/', target: 'viewport', keepChrome: true, action: clickThemeToggle },
+  { id: 'course-cards-dark', title: 'Course cards, device set to dark', path: '/', target: '#courses', colorScheme: 'dark' },
+  { id: 'lecturers-dark', title: 'Lecturer cards, device set to dark', path: '/', target: '#lecturers', colorScheme: 'dark' },
+  { id: 'form-dark', title: 'Form submitted empty, device set to dark', path: '/', target: '.formcard', colorScheme: 'dark',
+    action: async page => { await page.locator('#apply').scrollIntoViewIfNeeded(); await page.click('#submit-inquiry'); } },
+  { id: 'syllabus-dark', title: 'Syllabus page, device set to dark', path: '/syllabus/ba', target: '.syl-main', colorScheme: 'dark',
+    action: page => page.locator('.syl-module summary').first().click({ timeout: 3000 }) },
   { id: 'course-cards', title: 'Course cards', path: '/', target: '#courses' },
   { id: 'ba-card-syllabus', title: 'BA card: syllabus opened', path: '/', target: '#ba-syllabus',
     action: page => page.click('[aria-controls="ba-syllabus"]') },
@@ -54,6 +69,14 @@ export const animations = [
 ];
 
 export const checks = [
+  { title: 'Theme after clicking the dark mode button (page / remembered)', path: '/', run: () => {
+    const toggle = document.querySelector('.theme-toggle');
+    if (!toggle) return 'no button';
+    toggle.click();
+    return document.documentElement.dataset.theme + ' / ' + localStorage.getItem('theme');
+  } },
+  { title: 'Homepage theme on a device set to dark', path: '/', colorScheme: 'dark', run: () => document.documentElement.dataset.theme ?? 'light only' },
+  { title: 'Syllabus page theme on a device set to dark', path: '/syllabus/ba', colorScheme: 'dark', run: () => document.querySelector('.syl') ? document.documentElement.dataset.theme ?? 'light only' : 'no page' },
   { title: '"სამუშაო ვერსია" draft labels on the homepage', path: '/', run: () => document.querySelectorAll('.draft').length },
   { title: 'Lecturer cards', path: '/', run: () => document.querySelectorAll('#lecturers article').length },
   { title: 'Modules listed on the BA card', path: '/', run: () => document.querySelectorAll('#ba-syllabus li').length },
@@ -76,4 +99,7 @@ export const requests = [
   { method: 'POST', path: '/api/inquiries', json: { id: '00000000-0000-4000-8000-000000000001', name: 'ტესტი', phone: '+995555123456', course: 'ba' } }
 ];
 
-export const pdfs = [{ id: 'syllabus-ba', title: 'BA syllabus printed to PDF', path: '/syllabus/ba' }];
+export const pdfs = [
+  { id: 'syllabus-ba', title: 'BA syllabus printed to PDF', path: '/syllabus/ba' },
+  { id: 'syllabus-ba-dark', title: 'BA syllabus printed from dark mode (prints in light colours)', path: '/syllabus/ba', colorScheme: 'dark' }
+];

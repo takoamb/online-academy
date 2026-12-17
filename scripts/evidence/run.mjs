@@ -5,6 +5,7 @@
 //   node scripts/evidence/run.mjs [--base origin/main]
 //
 // Needs Playwright with Chromium (npm i -D playwright && npx playwright install chromium).
+// Set EVIDENCE_BROWSER=chrome (or msedge) to use an installed browser instead of downloading Chromium.
 // GIFs also need ffmpeg; without it the run skips them and says so.
 import { createRequire } from 'node:module';
 import { spawn, spawnSync, execFileSync } from 'node:child_process';
@@ -68,7 +69,7 @@ for (const side of sides) {
   servers.push(await startServer(side.cwd, side.port));
   side.url = `http://127.0.0.1:${side.port}`;
 }
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: process.env.EVIDENCE_BROWSER || undefined });
 const errors = { before: new Set(), after: new Set() };
 
 async function openPage(side, options, path) {
@@ -98,7 +99,7 @@ const finishAnimations = page => page.evaluate(() => document.getAnimations().fo
 }));
 
 async function capture(side, shot, viewportName) {
-  const { context, page, status } = await openPage(side, viewports[viewportName], shot.path);
+  const { context, page, status } = await openPage(side, { ...viewports[viewportName], colorScheme: shot.colorScheme ?? 'light' }, shot.path);
   try {
     if (!shot.keepChrome) await page.addStyleTag({ content: hideChromeCss });
     await settle(page);
@@ -207,7 +208,7 @@ rmSync(join(out, 'frames'), { recursive: true, force: true });
 for (const check of checks) {
   const values = [];
   for (const side of sides) {
-    const { context, page } = await openPage(side, { ...viewports.desktop, reducedMotion: check.reducedMotion ? 'reduce' : 'no-preference' }, check.path);
+    const { context, page } = await openPage(side, { ...viewports.desktop, colorScheme: check.colorScheme ?? 'light', reducedMotion: check.reducedMotion ? 'reduce' : 'no-preference' }, check.path);
     await page.waitForTimeout(200);
     values.push(String(await page.evaluate(check.run).catch(error => 'error: ' + error.message)));
     await context.close();
@@ -229,7 +230,7 @@ for (const request of requests) {
 }
 
 for (const pdf of pdfs) {
-  const { context, page, status } = await openPage(sides[1], viewports.desktop, pdf.path);
+  const { context, page, status } = await openPage(sides[1], { ...viewports.desktop, colorScheme: pdf.colorScheme ?? 'light' }, pdf.path);
   const file = `${pdf.id}.pdf`;
   if (status === 200) await page.pdf({ path: join(out, file), format: 'A4', printBackground: true, margin: { top: '15mm', bottom: '15mm', left: '15mm', right: '15mm' } });
   results.pdfs.push({ pdf, file: status === 200 ? file : null });
@@ -240,14 +241,15 @@ await browser.close();
 for (const server of servers) server.kill();
 
 function run(cwd, script) {
-  const result = spawnSync('npm', ['run', '-s', script], { cwd, encoding: 'utf8' });
+  // npm is a .cmd file on Windows, which only starts through a shell.
+  const result = spawnSync('npm run -s ' + script, { cwd, encoding: 'utf8', shell: true });
   return { code: result.status, output: (result.stdout + result.stderr).trim() };
 }
 for (const side of sides) {
   const scripts = JSON.parse(readFileSync(join(side.cwd, 'package.json'), 'utf8')).scripts;
   const build = run(side.cwd, 'build');
   const test = run(side.cwd, 'test');
-  const tests = ['pass', 'fail'].map(kind => `${(test.output.match(new RegExp(`# ${kind} (\\d+)`)) ?? [])[1] ?? '?'} ${kind === 'pass' ? 'passed' : 'failed'}`).join(', ');
+  const tests = ['pass', 'fail'].map(kind => `${(test.output.match(new RegExp(`(?:#|ℹ) ${kind} (\\d+)`)) ?? [])[1] ?? '?'} ${kind === 'pass' ? 'passed' : 'failed'}`).join(', ');
   const launch = scripts['check:launch'] ? run(side.cwd, 'check:launch').output.split('\n').at(-1) : 'not available on this version';
   results.commands.push({ side, build: build.code === 0 ? 'passes' : 'fails', tests, launch });
 }

@@ -22,7 +22,7 @@ If something cannot be shown before and after (for example a new page that retur
    ```bash
    node scripts/evidence/run.mjs
    ```
-   It needs Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`). GIFs also need `ffmpeg` (`brew install ffmpeg`).
+   It needs Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`), or set `EVIDENCE_BROWSER=chrome` to use the Chrome you already have. GIFs also need `ffmpeg` (`brew install ffmpeg`).
 3. Read `.evidence/<branch>/README.md` and check that every change in the merge request appears in it.
 4. Publish it to the `evidence` branch, which holds evidence only and is never merged:
    ```bash
